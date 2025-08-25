@@ -20,7 +20,3 @@ struct Quote: Codable {
 }
 
 
-enum Language: String, Codable {
-    case de = "DE"
-    case en = "EN"
-}

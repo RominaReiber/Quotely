@@ -6,23 +6,31 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct CategoryView: View {
+    
+    
+    
     var body: some View {
-        VStack {
-            Grid{
-                GridRow {
-                    Text("Kategorie")
-                    Text("Kategorie")
+        NavigationStack {
+            VStack {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2 )) {
+                    ForEach(gridCategories, id: \.self) { row in
+                        ForEach(row, id: \.self) { cat in
+                            Text(cat.rawValue)
+                        }
+                        .frame(width: 170,height: 70)
+                        .background(
+                            RoundedRectangle(cornerRadius: 16)
+                                .fill(Color.syntaxYellow)
+                        )
+                        .font(.title2)
+                        .padding()
+                    }
                 }
-                .font(.title2).bold()
-                .padding()
-                GridRow {
-                    Text("Kategorie")
-                    Text("kategorie")
-                }
-                .font(.title2).bold()
             }
+            .navigationTitle("Kategorien")
         }
     }
 }

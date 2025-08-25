@@ -19,18 +19,6 @@ struct Quote: Codable {
     var languages: Language
 }
 
-enum Category: String, Codable {
-    case motivation = "Motivation"
-    case life = "Life"
-    case love = "Love"
-    case wisdom = "Wisdom"
-    case success = "Success"
-    case happiness = "Happiness"
-    case courage = "Courage"
-    case friendship = "Freindship"
-    case education = "Education"
-    case future = "Future"
-}
 
 enum Language: String, Codable {
     case de = "DE"

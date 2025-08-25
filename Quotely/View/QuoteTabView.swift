@@ -10,15 +10,10 @@ import SwiftUI
 struct QuoteTabView: View {
     var body: some View {
         TabView {
-            Tab("Home", systemImage: "house") {
-                HomeView()
-            }
             
             Tab("Quotes", systemImage: "quote.bubble") {
                 QuoteView()
             }
-            
-            
             Tab("Categories", systemImage: "sparkles.rectangle.stack.fill") {
                 CategoryView()
             }

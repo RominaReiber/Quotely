@@ -7,11 +7,8 @@
 
 import Foundation
 
-//struct JSON: Codable {
-//    var quotes: [Quote]
-//}
 
-struct Quote: Codable {
+struct Quote: Codable, Identifiable {
     var id: String
     var text: String
     var author: String

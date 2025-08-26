@@ -17,6 +17,9 @@ struct QuoteTabView: View {
             Tab("Categories", systemImage: "sparkles.rectangle.stack.fill") {
                 CategoryView()
             }
+            Tab("Inspiration", systemImage: "atom") {
+                InspirationView()
+            }
         }
         .tint(Color("syntaxDeepPurple"))
     }

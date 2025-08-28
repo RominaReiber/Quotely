@@ -10,6 +10,7 @@ import SwiftUI
 struct AuthorListView: View {
     
     @State private var authors: [Author] = []
+    @State private var errorQuote: String?
     
     var body: some View {
         NavigationStack {

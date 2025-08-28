@@ -25,29 +25,41 @@ struct QuoteView: View {
             )
             .ignoresSafeArea()
             VStack {
-                if let fetchQuote = quote {
+                if let errorMessage {
+                    VStack(spacing: 8) {
+                        Text("Fehler")
+                            .font(.headline)
+                        Text(errorMessage)
+                            .multilineTextAlignment(.center)
+                            .foregroundColor(.red)
+                        Button("Erneut versuchen") {
+                            Task { await fetchQuote() }
+                        }
+                        .padding(.top, 8)
+                    }
+                    .padding()
+                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                } else if let fetchQuote = quote {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(fetchQuote.text)
                             .font(.headline)
-                        Text("\(fetchQuote.author)")
+                        Text(fetchQuote.author)
                             .font(.subheadline)
                             .foregroundColor(.secondary)
                     }
-                    .padding()
-                } else {
-                    ProgressView()
                 }
+               
                 Button {
-                    Task {
-                        await fetchQuote()
-                    }
+                    Task { await fetchQuote() }
                 } label: {
-                    Image(systemName: "quote.bubble").resizable()
+                    Image(systemName: "quote.bubble")
+                        .resizable()
                         .frame(width: 35, height: 35)
                         .foregroundColor(Color("syntaxDeepPurple"))
                         .padding()
                 }
             }
+
             .task {
                 await fetchQuote()
             }
@@ -68,16 +80,16 @@ struct QuoteView: View {
         do {
             if let tempQuote = try await getQuoteFromAPI() {
                 quote = tempQuote
-               errorMessage = nil
+                errorMessage = nil
             } else {
-                errorMessage = "No quotes found"
+                errorMessage = "Leider konnte kein Zitat gefunden werden."
             }
-        } catch let error as HTTPError {
-            print(error.rawValue)
         } catch {
+            errorMessage = "Es gab ein Problem beim Laden der Zitate. Bitte versuche es später erneut."
             print("Fehler beim Laden: \(error)")
         }
     }
+
 }
 
 #Preview {

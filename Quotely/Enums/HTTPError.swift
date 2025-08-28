@@ -11,4 +11,6 @@ import Foundation
 enum HTTPError: String,Error {
     case invalidURL = "Ungültige URL."
     case fetchFailed = "Daten laden fehlgeschlagen."
+    case invalidResponse = "Ungültige Serverantwort."
+    case badStatus = "Server-Status."
 }

@@ -14,6 +14,7 @@ struct CategoryView: View {
     @Environment(\.modelContext) private var context
     
     @State private var fetchedCategories: [String] = []
+    @State private var error: String?
     
     var body: some View {
         NavigationStack {

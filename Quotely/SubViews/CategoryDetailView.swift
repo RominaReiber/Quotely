@@ -33,10 +33,13 @@ struct CategoryDetailView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         ForEach(quotesForCategory, id: \.self) { category in
                             Text(category.text)
+                            Divider()
                         }
                         .padding()
                     }
                 }
+                .scrollContentBackground(.hidden)
+                .background(Color.clear)
                 .navigationTitle("")
                 .task {
                     await fetchQuotes()

@@ -85,7 +85,7 @@ struct QuoteView: View {
                 errorMessage = "Leider konnte kein Zitat gefunden werden."
             }
         } catch {
-            errorMessage = "Es gab ein Problem beim Laden der Zitate. Bitte versuche es später erneut."
+            errorMessage = "Die Zitate konnten nicht geladen werden. Bitte überprüfe deine Internetverbindung oder versuche es später erneut."
             print("Fehler beim Laden: \(error)")
         }
     }

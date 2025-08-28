@@ -17,11 +17,11 @@ struct QuoteTabView: View {
             Tab("Categories", systemImage: "sparkles.rectangle.stack.fill") {
                 CategoryView()
             }
-            Tab("Inspiration", systemImage: "atom") {
-                InspirationView()
-            }
             Tab("Author", systemImage: "pencil.circle.fill") {
                 AuthorListView()
+            }
+            Tab("Inspiration", systemImage: "atom") {
+                InspirationView()
             }
         }
         .tint(Color("syntaxDeepPurple"))

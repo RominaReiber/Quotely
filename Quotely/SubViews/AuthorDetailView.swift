@@ -25,13 +25,18 @@ struct AuthorDetailView: View {
                         endPoint: .bottomTrailing
                     )
                     .ignoresSafeArea()
-                    ScrollView {
-                        VStack {
+                    List {
+                        VStack(alignment: .leading, spacing: 8) {
                             ForEach(quotesForAuthor, id: \.self) { author in
                                 Text(author.text)
+                                Divider()
                             }
+                            .padding()
                         }
                     }
+                    .scrollContentBackground(.hidden)
+                    .background(Color.clear)
+                    
                 }
             }
             .navigationTitle("")
@@ -40,7 +45,7 @@ struct AuthorDetailView: View {
             }
         }
         func getQuotesFromAPI() async throws -> [Quote] {
-            let urlString = "https://si-classroom-batch-027.github.io/quotes/quotes/author-slug/\(author).json"
+            let urlString = "https://si-classroom-batch-027.github.io/quotes/quotes/\(author.slug).json"
             
             guard let url = URL(string: urlString) else {
                 throw HTTPError.invalidURL

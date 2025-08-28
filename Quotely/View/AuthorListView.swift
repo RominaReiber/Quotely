@@ -10,7 +10,7 @@ import SwiftUI
 struct AuthorListView: View {
     
     @State private var authors: [Author] = []
-    @State private var errorQuote: String?
+    @State private var errorMessage: String?
     
     var body: some View {
         NavigationStack {
@@ -25,10 +25,24 @@ struct AuthorListView: View {
                     endPoint: .bottomTrailing
                 )
                 .ignoresSafeArea()
-            ScrollView {
-                    VStack {
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2 )) {
-                            if !authors.isEmpty {
+                ScrollView {
+                    VStack(alignment: .center, spacing: 8) {
+                        if let errorMessage {
+                                VStack(alignment: .center, spacing: 8) {
+                                    Text("Fehler")
+                                        .font(.headline)
+                                    Text(errorMessage)
+                                        .multilineTextAlignment(.center)
+                                        .foregroundColor(.red)
+                                    Button("Erneut versuchen") {
+                                        Task { await fetchAuthors() }
+                                    }
+                                    .padding(.top, 8)
+                                }
+                                .padding()
+                                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                            } else if !authors.isEmpty {
+                                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2 )) {
                                 ForEach(authors, id: \.self) { author in
                                     NavigationLink {
                                         AuthorDetailView(author: author)
@@ -44,44 +58,45 @@ struct AuthorListView: View {
                                             .padding()
                                     }
                                 }
-                            } else {
-                                ProgressView()
                             }
                         }
                     }
+                    
+                    .navigationTitle("Authors")
                 }
-                .navigationTitle("Authors")
+                
+            }
+            .task {
+                await fetchAuthors()
+            }
+        }
+    }
+    
+        func getAuthorsFromAPI() async throws -> [Author] {
+            let urlString = "https://si-classroom-batch-027.github.io/quotes/authors.json"
+            
+            guard let url = URL(string: urlString) else {
+                throw HTTPError.invalidURL
             }
             
+            let (data, _) = try await URLSession.shared.data(from: url)
+            let result = try JSONDecoder().decode([Author].self, from: data)
+            return result
         }
-        .task {
-            await fetchAuthors()
+        func fetchAuthors() async {
+            do {
+                let tempAuthor = try await getAuthorsFromAPI()
+                authors = tempAuthor
+                errorMessage = nil
+            } catch {
+                errorMessage = "Die Autor:innen konnten nicht geladen werden. Bitte überprüfe deine Internetverbindung oder versuche es später erneut."
+                print("Fehler beim Laden: \(error)")
+                authors = []
+            }
         }
     }
     
+    #Preview {
+        AuthorListView()
+    }
     
-    func getAuthorsFromAPI() async throws -> [Author] {
-        let urlString = "https://si-classroom-batch-027.github.io/quotes/authors.json"
-        
-        guard let url = URL(string: urlString) else {
-            throw HTTPError.invalidURL
-        }
-        
-        let (data, _) = try await URLSession.shared.data(from: url)
-        let result = try JSONDecoder().decode([Author].self, from: data)
-        return result
-    }
-    func fetchAuthors() async {
-        do {
-            let tempAuthor = try await getAuthorsFromAPI()
-            authors = tempAuthor
-        } catch {
-            print("Fehler beim Laden: \(error)")
-        }
-    }
-}
-
-#Preview {
-    AuthorListView()
-}
-

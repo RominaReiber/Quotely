@@ -9,7 +9,23 @@ import SwiftUI
 
 struct InspirationView: View {
     var body: some View {
-        Text("Inspiration")
+        ZStack {
+            LinearGradient(
+                colors: [
+                    Color("syntaxPurple"),
+                    Color("syntaxGrey"),
+                    Color("syntaxYellow")
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
+            
+            VStack {
+                Text("Inspiration")
+            }
+        }
+        
     }
 }
 

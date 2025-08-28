@@ -20,6 +20,9 @@ struct QuoteTabView: View {
             Tab("Inspiration", systemImage: "atom") {
                 InspirationView()
             }
+            Tab("Author", systemImage: "pencil.circle.fill") {
+                AuthorListView()
+            }
         }
         .tint(Color("syntaxDeepPurple"))
     }

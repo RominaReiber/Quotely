@@ -9,8 +9,8 @@ import SwiftUI
 
 struct QuoteView: View {
     
-    @State private var quots: Quote? = nil
-    
+    @State private var quote: Quote? = nil
+    @State private var errorMessage: String?
     
     var body: some View {
         ZStack {
@@ -25,51 +25,61 @@ struct QuoteView: View {
             )
             .ignoresSafeArea()
             VStack {
-                if let quote = quots {
+                if let fetchQuote = quote {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(quote.text)
+                        Text(fetchQuote.text)
                             .font(.headline)
-                        Text("- \(quote.author)")
+                        Text("\(fetchQuote.author)")
                             .font(.subheadline)
                             .foregroundColor(.secondary)
                     }
                     .padding()
                 } else {
-                    Text("Noch kein Zitat geladen...")
-                        .foregroundColor(.gray)
+                    ProgressView()
+                }
+                Button {
+                    Task {
+                        await fetchQuote()
+                    }
+                } label: {
+                    Image(systemName: "quote.bubble").resizable()
+                        .frame(width: 35, height: 35)
+                        .foregroundColor(Color("syntaxDeepPurple"))
+                        .padding()
                 }
             }
-        }
-            .onAppear {
-                fetchQuote()
+            .task {
+                await fetchQuote()
             }
+        }
+    }
+    func getQuoteFromAPI() async throws -> Quote? {
+        let urlString = "https://si-classroom-batch-027.github.io/quotes/quotes.json"
+        
+        guard let url = URL(string: urlString) else {
+            throw HTTPError.invalidURL
         }
         
-        func getQuoteFromAPI() async throws -> Quote? {
-            let urlString = "https://si-classroom-batch-027.github.io/quotes/quotes.json"
-            
-            guard let url = URL(string: urlString) else {
-                return nil
+        let (data, _) = try await URLSession.shared.data(from: url)
+        let result = try JSONDecoder().decode([Quote].self, from: data)
+        return result.randomElement()
+    }
+    func fetchQuote() async {
+        do {
+            if let tempQuote = try await getQuoteFromAPI() {
+                quote = tempQuote
+               errorMessage = nil
+            } else {
+                errorMessage = "No quotes found"
             }
-            
-            let (data, _) = try await URLSession.shared.data(from: url)
-            let result = try JSONDecoder().decode([Quote].self, from: data)
-            
-            return result.first
-        }
-        func fetchQuote() {
-            Task {
-                do {
-                    let quote = try await getQuoteFromAPI()
-                    print(quote ?? "Kein Quote erhalten")
-                    self.quots = quote
-                } catch {
-                    print("Fehler beim Laden: \(error)")
-                }
-            }
+        } catch let error as HTTPError {
+            print(error.rawValue)
+        } catch {
+            print("Fehler beim Laden: \(error)")
         }
     }
+}
 
-    #Preview {
-        QuoteView()
-    }
+#Preview {
+    QuoteView()
+}

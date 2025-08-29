@@ -8,6 +8,10 @@
 import SwiftUI
 
 struct InspirationView: View {
+    
+    @State private var images: [UnsplashPhoto] = []
+    
+    
     var body: some View {
         ZStack {
             LinearGradient(
@@ -25,6 +29,9 @@ struct InspirationView: View {
                 Text("Inspiration")
             }
         }
+        
+    }
+    func fetchUnsplashPhotos() async throws -> [UnsplashPhoto] {
         
     }
 }

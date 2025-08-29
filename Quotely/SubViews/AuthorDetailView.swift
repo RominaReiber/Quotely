@@ -25,18 +25,31 @@ struct AuthorDetailView: View {
                         endPoint: .bottomTrailing
                     )
                     .ignoresSafeArea()
-                    List {
-                        VStack(alignment: .leading, spacing: 8) {
-                            ForEach(quotesForAuthor, id: \.self) { author in
-                                Text(author.text)
-                                Divider()
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(Color.white)
+                            .shadow(color: .black.opacity(0.2), radius: 4, x: 2, y: 2)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .stroke(Color.black.opacity(0.2), lineWidth: 1)
+                            )
+                        if !quotesForAuthor.isEmpty {
+                            ScrollView {
+                                LazyVStack(alignment: .leading) {
+                                    ForEach(quotesForAuthor, id: \.self) { author in
+                                        Text(author.text).padding()
+                                        if author != quotesForAuthor.last {
+                                            Divider().padding(.horizontal)
+                                        }
+                                    }
+                                }
+                                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                             }
-                            .padding()
+                        } else {
+                            Text("Dieser Autor hat keine Zitate.").bold()
                         }
                     }
-                    .scrollContentBackground(.hidden)
-                    .background(Color.clear)
-                    
+                    .padding()
                 }
             }
             .navigationTitle("")

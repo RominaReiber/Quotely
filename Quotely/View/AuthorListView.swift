@@ -28,19 +28,20 @@ struct AuthorListView: View {
                 ScrollView {
                     VStack(alignment: .center, spacing: 8) {
                         if let errorMessage {
-                                VStack(alignment: .center, spacing: 8) {
-                                    Text("Fehler")
-                                        .font(.headline)
+                                VStack(spacing: 12) {
+                                    Image(systemName: "exclamationmark.triangle.fill")
+                                        .font(.system(size: 40))
+                                        .foregroundColor(.red)
                                     Text(errorMessage)
                                         .multilineTextAlignment(.center)
-                                        .foregroundColor(.red)
+                                        .padding()
+                                        .background(Color.black.opacity(0.1))
+                                        .cornerRadius(12)
                                     Button("Erneut versuchen") {
                                         Task { await fetchAuthors() }
                                     }
-                                    .padding(.top, 8)
                                 }
                                 .padding()
-                                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
                             } else if !authors.isEmpty {
                                 LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2 )) {
                                 ForEach(authors, id: \.self) { author in

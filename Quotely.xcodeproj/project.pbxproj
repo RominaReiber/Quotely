@@ -14,17 +14,29 @@
 		12A929462D96ACFE000BB331 /* Exceptions for "Quotely" folder in "Quotely" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				.gitignore,
 				Info.plist,
 			);
 			target = 4EBFFE612CC243B400474B90 /* Quotely */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		E05350762E61D4F500672343 /* Exceptions for "Quotely" folder in "Compile Sources" phase from "Quotely" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = 4EBFFE5E2CC243B400474B90 /* Sources */;
+			membershipExceptions = (
+				.gitignore,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		12A929402D96ACFE000BB331 /* Quotely */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				12A929462D96ACFE000BB331 /* Exceptions for "Quotely" folder in "Quotely" target */,
+				E05350762E61D4F500672343 /* Exceptions for "Quotely" folder in "Compile Sources" phase from "Quotely" target */,
 			);
 			path = Quotely;
 			sourceTree = "<group>";

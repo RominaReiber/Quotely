@@ -29,24 +29,41 @@ struct CategoryDetailView: View {
                     endPoint: .bottomTrailing
                 )
                 .ignoresSafeArea()
-                List {
-                    VStack(alignment: .leading, spacing: 8) {
-                        ForEach(quotesForCategory, id: \.self) { category in
-                            Text(category.text)
-                            Divider()
+                ZStack {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(Color.white)
+                        .shadow(color: .black.opacity(0.2), radius: 4, x: 2, y: 2)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .stroke(Color.black.opacity(0.2), lineWidth: 1)
+                        )
+                    if !quotesForCategory.isEmpty {
+                        ScrollView {
+                            LazyVStack(alignment: .leading) {
+                                ForEach(quotesForCategory, id: \.self) { category in
+                                    Text(category.text).padding()
+                                    if category != quotesForCategory.last {
+                                        Divider().padding(.horizontal)
+                                    }
+                                }
+                            }
+                            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                         }
-                        .padding()
+                    } else {
+                        Text("Dieser Kategorie ernthält keine Zitate.").bold()
                     }
                 }
-                .scrollContentBackground(.hidden)
-                .background(Color.clear)
-                .navigationTitle("")
-                .task {
-                    await fetchQuotes()
-                }
+                .padding()
             }
         }
+        .navigationTitle(cat.capitalized)
+        .navigationBarTitleDisplayMode(.inline)
+        .task {
+            await fetchQuotes()
+        }
     }
+    
+    
     func getQuotesFromAPI() async throws -> [Quote] {
         let urlString = "https://si-classroom-batch-027.github.io/quotes/quotes/\(cat).json"
         

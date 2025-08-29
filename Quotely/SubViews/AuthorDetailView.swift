@@ -10,6 +10,7 @@ import SwiftUI
 struct AuthorDetailView: View {
     
     var author: Author
+    
     @State private var quotesForAuthor: [Quote] = []
     
     var body: some View {
@@ -52,7 +53,8 @@ struct AuthorDetailView: View {
                     .padding()
                 }
             }
-            .navigationTitle("")
+            .navigationTitle(author.name)
+            .navigationBarTitleDisplayMode(.inline)
             .task {
                 await fetchQuotes()
             }
